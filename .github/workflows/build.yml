@@ -1,4 +1,4 @@
-name: Build ViceTuner
+name: Build DeanFPS
 
 on:
   push:
@@ -68,8 +68,8 @@ jobs:
         run: |
           VER=$(sed -n 's/^#define TOOL_VERSION "\(.*\)"/\1/p' work/ViceTuner-main/src/gtavi-unlockfps.c)
           TAG="v${VER}-r${{ github.run_number }}"
-          gh release create "$TAG" work/ViceTuner-main/src/ViceTuner_v*.elf \
+          gh release create "$TAG" work/ViceTuner-main/src/DeanFPS_v*.elf \
             --target "${{ github.sha }}" \
-            --title "ViceTuner ${TAG}" \
-            --notes "Radio custom + blocare ora/vreme" \
+            --title "DeanFPS ${TAG}" \
+            --notes "FPS + temperatura CPU, Web UI nou, radio custom, blocare ora/vreme" \
             --latest
